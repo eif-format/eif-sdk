@@ -32,7 +32,6 @@ from eif.constants import MAGIC
 from eif.errors import EIFCanonicalisationError, EIFImageError
 from eif.merkle import hash_leaf
 
-
 # --- fixtures ----------------------------------------------------------------
 
 

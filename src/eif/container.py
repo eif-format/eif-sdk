@@ -23,8 +23,8 @@ from __future__ import annotations
 
 import struct
 import zlib
+from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Iterator
 
 from .constants import (
     CHUNK_IEND,
@@ -67,7 +67,7 @@ class Header:
 def write(chunks: list[Chunk]) -> bytes:
     """Serialise chunks into a complete EIF byte stream."""
     if not chunks or chunks[-1].type != CHUNK_IEND:
-        chunks = list(chunks) + [Chunk(CHUNK_IEND, b"")]
+        chunks = [*chunks, Chunk(CHUNK_IEND, b"")]
     header = Header(FORMAT_VERSION_MAJOR, FORMAT_VERSION_MINOR, len(chunks))
     out = bytearray(header.encode())
     for chunk in chunks:

@@ -77,7 +77,7 @@ class ProvenanceEntry:
         return data
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "ProvenanceEntry":
+    def from_dict(cls, data: dict[str, Any]) -> ProvenanceEntry:
         try:
             return cls(
                 seq=int(data["seq"]),
@@ -150,7 +150,7 @@ class ProvenanceChain:
         )
 
     @classmethod
-    def decode(cls, payload: bytes) -> "ProvenanceChain":
+    def decode(cls, payload: bytes) -> ProvenanceChain:
         data = parse(payload)
         if not isinstance(data, dict) or "genesis_hash" not in data:
             raise EIFFormatError("malformed provenance chain")

@@ -97,7 +97,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 def _cmd_inspect(args: argparse.Namespace) -> int:
     eif = EIFFile.load(args.file)
     print(f"EIF file      : {args.file}")
-    print(f"Spec version  : 1.0")
+    print("Spec version  : 1.0")
     print(f"Capture time  : {eif.cab.capture_time}")
     device = eif.cab.device
     print(f"Device        : {device.make} {device.model} ({device.os})".rstrip())
@@ -148,8 +148,9 @@ def _cmd_extract(args: argparse.Namespace) -> int:
 
 def _cmd_tamper_test(args: argparse.Namespace) -> int:
     """Alter a region of the embedded image and show that EIF localises it."""
-    from PIL import Image
     import io
+
+    from PIL import Image
 
     eif = EIFFile.load(args.file)
     with Image.open(io.BytesIO(eif.image_data)) as img:

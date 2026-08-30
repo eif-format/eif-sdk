@@ -55,7 +55,7 @@ class Device:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Device":
+    def from_dict(cls, data: dict[str, Any]) -> Device:
         return cls(
             make=data.get("make", ""),
             model=data.get("model", ""),
@@ -88,7 +88,7 @@ class Location:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Location":
+    def from_dict(cls, data: dict[str, Any]) -> Location:
         return cls(
             latitude=str(data["latitude"]),
             longitude=str(data["longitude"]),
@@ -144,7 +144,7 @@ class CaptureAttestation:
         return data
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "CaptureAttestation":
+    def from_dict(cls, data: dict[str, Any]) -> CaptureAttestation:
         try:
             image = data["image"]
             return cls(
@@ -169,7 +169,7 @@ class CaptureAttestation:
         return canonicalise(self.to_dict())
 
     @classmethod
-    def decode(cls, payload: bytes) -> "CaptureAttestation":
+    def decode(cls, payload: bytes) -> CaptureAttestation:
         from .canonical import parse
 
         return cls.from_dict(parse(payload))

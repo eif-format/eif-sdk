@@ -21,7 +21,8 @@ from pathlib import Path
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import ec, utils as asym_utils
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric import utils as asym_utils
 
 from .errors import EIFCryptoError
 
@@ -44,7 +45,7 @@ class PublicKey:
         self._key = key
 
     @classmethod
-    def from_der(cls, der: bytes) -> "PublicKey":
+    def from_der(cls, der: bytes) -> PublicKey:
         try:
             loaded = serialization.load_der_public_key(der)
         except Exception as exc:
@@ -54,7 +55,7 @@ class PublicKey:
         return cls(loaded)
 
     @classmethod
-    def from_pem(cls, pem: bytes) -> "PublicKey":
+    def from_pem(cls, pem: bytes) -> PublicKey:
         try:
             loaded = serialization.load_pem_public_key(pem)
         except Exception as exc:
@@ -64,7 +65,7 @@ class PublicKey:
         return cls(loaded)
 
     @classmethod
-    def load(cls, path: str | Path) -> "PublicKey":
+    def load(cls, path: str | Path) -> PublicKey:
         return cls.from_pem(Path(path).read_bytes())
 
     def to_der(self) -> bytes:
@@ -107,7 +108,12 @@ class PublicKey:
             return True
         except InvalidSignature:
             return False
-        except Exception:
+        except Exception:  # noqa: BLE001 - see below
+            # Deliberately broad. This function is handed attacker-controlled
+            # bytes and must answer the question "does this signature verify?"
+            # with True or False, never by raising. A malformed point, a
+            # backend error, or anything else unexpected all mean the same
+            # thing to a caller: not verified.
             return False
 
 
@@ -122,11 +128,11 @@ class KeyPair:
         self._private = private_key
 
     @classmethod
-    def generate(cls) -> "KeyPair":
+    def generate(cls) -> KeyPair:
         return cls(ec.generate_private_key(_CURVE))
 
     @classmethod
-    def from_pem(cls, pem: bytes, password: bytes | None = None) -> "KeyPair":
+    def from_pem(cls, pem: bytes, password: bytes | None = None) -> KeyPair:
         try:
             loaded = serialization.load_pem_private_key(pem, password=password)
         except Exception as exc:
@@ -136,7 +142,7 @@ class KeyPair:
         return cls(loaded)
 
     @classmethod
-    def load(cls, path: str | Path, password: bytes | None = None) -> "KeyPair":
+    def load(cls, path: str | Path, password: bytes | None = None) -> KeyPair:
         return cls.from_pem(Path(path).read_bytes(), password=password)
 
     @property

@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import hashlib
 from datetime import datetime, timedelta, timezone
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 from . import imaging
 from .constants import (
@@ -245,7 +245,11 @@ def _level_5_device(
         )
     try:
         outcome = verifier(eif.cab.key_id, eif.cab.to_dict())
-    except Exception as exc:  # a third-party verifier must not crash the report
+    except Exception as exc:  # noqa: BLE001 - see below
+        # Deliberately broad. The verifier is caller-supplied code reaching an
+        # external trust anchor, and it may fail in ways this library cannot
+        # anticipate. A failure there must degrade L5 to "failed" and leave
+        # L1-L4 intact, not abort the whole report.
         return _result(False, evaluated=True, detail=f"attestation verifier failed: {exc}")
     return _result(bool(outcome.get("valid")), evaluated=True, **{
         k: v for k, v in outcome.items() if k != "valid"

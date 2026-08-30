@@ -62,7 +62,7 @@ class Seal:
         return canonicalise(self.to_dict())
 
     @classmethod
-    def decode(cls, payload: bytes) -> "Seal":
+    def decode(cls, payload: bytes) -> Seal:
         data = parse(payload)
         try:
             return cls(
@@ -108,7 +108,7 @@ class StructuralIntegrityLayer:
         return canonicalise(self.to_dict())
 
     @classmethod
-    def decode(cls, payload: bytes) -> "StructuralIntegrityLayer":
+    def decode(cls, payload: bytes) -> StructuralIntegrityLayer:
         data = parse(payload)
         try:
             leaves = tuple(bytes.fromhex(leaf) for leaf in data["leaves"])
@@ -127,7 +127,7 @@ class StructuralIntegrityLayer:
         return sil
 
     @classmethod
-    def build(cls, image: imaging.DecodedImage, tile_size: int) -> "StructuralIntegrityLayer":
+    def build(cls, image: imaging.DecodedImage, tile_size: int) -> StructuralIntegrityLayer:
         tile_bytes = imaging.tiles(image, tile_size)
         columns, rows = imaging.grid_dimensions(image.width, image.height, tile_size)
         leaves = tuple(hash_leaf(i, tile) for i, tile in enumerate(tile_bytes))
@@ -137,7 +137,7 @@ class StructuralIntegrityLayer:
 class EIFFile:
     """An EIF file in memory."""
 
-    __slots__ = ("cab", "sil", "seal", "provenance", "image_data")
+    __slots__ = ("cab", "image_data", "provenance", "seal", "sil")
 
     def __init__(
         self,
@@ -162,7 +162,7 @@ class EIFFile:
         attestation: CaptureAttestation,
         keypair: KeyPair,
         tile_size: int = DEFAULT_TILE_SIZE,
-    ) -> "EIFFile":
+    ) -> EIFFile:
         """Seal image bytes into a new EIF file.
 
         ``image_data`` must already be in a permitted losslessly-decodable
@@ -207,7 +207,7 @@ class EIFFile:
         Path(path).write_bytes(self.to_bytes())
 
     @classmethod
-    def from_bytes(cls, data: bytes) -> "EIFFile":
+    def from_bytes(cls, data: bytes) -> EIFFile:
         container.read_header(data)
         payloads: dict[bytes, bytes] = {}
         for chunk, crc_ok in container.iter_chunks(data):
@@ -233,7 +233,7 @@ class EIFFile:
         )
 
     @classmethod
-    def load(cls, path: str | Path) -> "EIFFile":
+    def load(cls, path: str | Path) -> EIFFile:
         return cls.from_bytes(Path(path).read_bytes())
 
     # -- accessors ------------------------------------------------------------

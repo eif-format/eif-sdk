@@ -53,11 +53,15 @@ __version__ = "0.1.0"
 __spec_version__ = f"{FORMAT_VERSION_MAJOR}.{FORMAT_VERSION_MINOR}"
 
 __all__ = [
+    "DEFAULT_TILE_SIZE",
+    "PERMITTED_TILE_SIZES",
+    "SIGNATURE_ALGORITHM",
+    "VERIFICATION_LEVELS",
     "CaptureAttestation",
     "Device",
-    "EIFError",
     "EIFCanonicalisationError",
     "EIFCryptoError",
+    "EIFError",
     "EIFFile",
     "EIFFormatError",
     "EIFImageError",
@@ -71,12 +75,8 @@ __all__ = [
     "PublicKey",
     "Seal",
     "StructuralIntegrityLayer",
-    "DEFAULT_TILE_SIZE",
-    "PERMITTED_TILE_SIZES",
-    "SIGNATURE_ALGORITHM",
-    "VERIFICATION_LEVELS",
-    "__version__",
     "__spec_version__",
+    "__version__",
     "summarise",
     "verify",
 ]

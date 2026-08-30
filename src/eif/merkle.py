@@ -18,8 +18,8 @@ duplicating it, which is the other half of the same defence.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Iterable, Sequence
 
 from .constants import MERKLE_LEAF_PREFIX, MERKLE_NODE_PREFIX
 
@@ -92,7 +92,7 @@ class MerkleTree:
         self._levels = tuple(tuple(level) for level in levels)
 
     @classmethod
-    def from_tiles(cls, tiles: Iterable[bytes]) -> "MerkleTree":
+    def from_tiles(cls, tiles: Iterable[bytes]) -> MerkleTree:
         """Build a tree directly from raw tile byte strings."""
         return cls([hash_leaf(i, tile) for i, tile in enumerate(tiles)])
 
@@ -122,7 +122,7 @@ class MerkleTree:
             position //= 2
         return InclusionProof(index=index, leaf_count=self.leaf_count, path=tuple(path))
 
-    def diff(self, other: "MerkleTree") -> tuple[int, ...]:
+    def diff(self, other: MerkleTree) -> tuple[int, ...]:
         """Return the indices of leaves that differ between two trees.
 
         This is the tamper-localisation primitive. Comparing the tree rebuilt

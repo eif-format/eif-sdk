@@ -3,7 +3,7 @@
 **Reference implementation of the Evidence Integrity Framework — an open file format that binds a photograph to cryptographic proof of how it was captured.**
 
 [![CI](https://github.com/eif-format/eif-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/eif-format/eif-sdk/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/eif-format/eif-sdk/blob/main/LICENSE)
 [![Spec](https://img.shields.io/badge/spec-v1.0-informational)](https://github.com/eif-format/specification)
 
 ---
@@ -150,7 +150,7 @@ Read these before you build anything on this.
 - **Software keys are only as good as the device.** The security of the whole scheme rests on the private key. This SDK generates software keys, which are appropriate for development. Production capture should sign inside a TEE, Secure Enclave, or StrongBox-backed keystore, and L5 exists to let a verifier check that.
 - **The provenance chain records what was recorded.** It detects alteration of the sequence. It cannot detect a handler who simply never appended an entry.
 - **No mobile SDK yet.** Android and iOS are the platforms this format actually needs. They are not built.
-- **The specification is v1.0 and has not been through independent security review.** If you find a flaw, please tell us — see [SECURITY.md](SECURITY.md).
+- **The specification is v1.0 and has not been through independent security review.** If you find a flaw, please tell us — see [SECURITY.md](https://github.com/eif-format/eif-sdk/blob/main/SECURITY.md).
 
 ## Repositories
 
@@ -162,10 +162,10 @@ Read these before you build anything on this.
 
 ## Contributing
 
-Independent implementations in other languages are the single most valuable contribution. A format with one implementation is a product; a format with several is a standard. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Independent implementations in other languages are the single most valuable contribution. A format with one implementation is a product; a format with several is a standard. See [CONTRIBUTING.md](https://github.com/eif-format/eif-sdk/blob/main/CONTRIBUTING.md).
 
 ## Licence
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](https://github.com/eif-format/eif-sdk/blob/main/LICENSE) and [NOTICE](https://github.com/eif-format/eif-sdk/blob/main/NOTICE).
 
 The Apache 2.0 licence includes an express patent grant covering this implementation. Patent applications relating to the format have been filed in India; the licence grant applies to the contributed code as described in Section 3 of the licence.
